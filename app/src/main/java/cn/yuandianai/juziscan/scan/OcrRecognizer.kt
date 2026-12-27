@@ -7,6 +7,15 @@ import cn.yuandianai.juziscan.scan.ocr.OcrEngineResult
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+data class OcrRecognitionResult(
+    val text: String,
+    val engineName: String,
+    val blockCount: Int,
+    val lineCount: Int,
+    val paragraphCount: Int
+)
+
+
 /**
  * OCR is performed over the complete source image. Large images are split into
  * overlapping tiles so the recognizer's per-image input bound does not silently
