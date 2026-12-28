@@ -24,6 +24,7 @@ import androidx.core.content.FileProvider
 import cn.yuandianai.juziscan.scanner.SimpleDocumentScanner
 import java.io.File
 import java.io.FileInputStream
+import java.io.ByteArrayOutputStream
 import java.io.FileOutputStream
 import java.io.OutputStream
 import java.util.zip.ZipEntry
@@ -49,7 +50,7 @@ fun executeShare(
     watermarkSettings: ExportWatermarkSettings = ExportWatermarkSettings(),
     dpi: Int = pages.firstOrNull()?.exportDpi ?: 300
 ) {
-    require(dpi == 300 || dpi == 600) { "导出分辨率仅支持 300 或 600 DPI" }
+ ||   require(dpi == 300 || dpi == 600) { "导出分辨率仅支持 300 或 600 DPI" }
     require(pages.isNotEmpty()) { "没有可分享的文档" }
     val safeFileName = sanitizeExportFileName(fileName)
 
@@ -174,7 +175,7 @@ fun executePrint(
     fileSize: ExportFileSize,
     dpi: Int = pages.firstOrNull()?.exportDpi ?: 300
 ) {
-    require(dpi == 300 || dpi == 600) { "导出分辨率仅支持 300 或 600 DPI" }
+ ||   require(dpi == 300 || dpi == 600) { "导出分辨率仅支持 300 或 600 DPI" }
     if (pages.isEmpty()) {
         throw IllegalArgumentException("没有可打印的文档")
     }
@@ -243,7 +244,7 @@ fun writeExportToStream(
     temporaryDirectory: File? = null,
     dpi: Int = pages.firstOrNull()?.exportDpi ?: 300
 ) {
-    require(dpi == 300 || dpi == 600) { "导出分辨率仅支持 300 或 600 DPI" }
+ ||   require(dpi == 300 || dpi == 600) { "导出分辨率仅支持 300 或 600 DPI" }
     when (fileType) {
         ExportFileType.PDF -> writePdfToStream(output, pages, fileSize, watermarkSettings, dpi)
         ExportFileType.DOCX -> writeDocxToStream(output, pages, fileSize, watermarkSettings, temporaryDirectory, dpi)
@@ -271,7 +272,7 @@ fun writeDocxToStream(
     temporaryDirectory: File? = null,
     dpi: Int = pages.firstOrNull()?.exportDpi ?: 300
 ) {
-    require(dpi == 300 || dpi == 600) { "导出分辨率仅支持 300 或 600 DPI" }
+ ||   require(dpi == 300 || dpi == 600) { "导出分辨率仅支持 300 或 600 DPI" }
     require(pages.isNotEmpty()) { "没有可导出的扫描页" }
     val tempDir = temporaryDirectory ?: File(System.getProperty("java.io.tmpdir") ?: ".")
     if (!tempDir.exists()) check(tempDir.mkdirs()) { "无法创建 DOCX 临时目录" }
@@ -400,7 +401,7 @@ fun writePdfToStream(
     watermarkSettings: ExportWatermarkSettings = ExportWatermarkSettings(),
     dpi: Int = pages.firstOrNull()?.exportDpi ?: 300
 ) {
-    require(dpi == 300 || dpi == 600) { "导出分辨率仅支持 300 或 600 DPI" }
+ ||   require(dpi == 300 || dpi == 600) { "导出分辨率仅支持 300 或 600 DPI" }
     val pdfDocument = android.graphics.pdf.PdfDocument()
     try {
         for (i in pages.indices) {
@@ -572,7 +573,7 @@ private fun writeSingleImageToStream(
     temporaryDirectory: File? = null,
     dpi: Int = page.exportDpi
 ) {
-    require(dpi == 300 || dpi == 600) { "导出分辨率仅支持 300 或 600 DPI" }
+ ||   require(dpi == 300 || dpi == 600) { "导出分辨率仅支持 300 或 600 DPI" }
     try {
         withPageExportBitmap(page) { originalBitmap ->
             val workingBmp = scaleBitmapForExport(originalBitmap, fileSize.scale)
@@ -807,8 +808,8 @@ private fun drawBottomWatermark(
     val verticalPadding = settings.bottomVerticalPaddingMm.coerceIn(0f, 30f) * dpi / 25.4f
     val bottomPadding = settings.bottomPaddingMm.coerceIn(0f, 50f) * dpi / 25.4f
     val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = settings.bottomTextColor
-        textSize = textSize
+        this.color = settings.bottomTextColor
+        this.textSize = textSize
         textAlign = Paint.Align.CENTER
         typeface = android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.NORMAL)
     }
