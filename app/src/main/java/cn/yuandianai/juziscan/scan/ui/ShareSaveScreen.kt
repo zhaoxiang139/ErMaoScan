@@ -405,7 +405,7 @@ private fun ShareSaveMain(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "免费版固定水印 🍊桔子扫描",
+                            text = "免费版固定水印 🍊二毛扫描",
                             color = HpSmartColors.Accent,
                             fontSize = 13.sp,
                             fontWeight = FontWeight.SemiBold,

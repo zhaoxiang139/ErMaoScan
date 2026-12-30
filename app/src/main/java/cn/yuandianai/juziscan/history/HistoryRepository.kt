@@ -66,7 +66,7 @@ class HistoryRepository(private val context: Context) {
             subtitle = "${pages.size} 页 PDF 文档",
             createdAtMillis = now,
             pageCount = pages.size,
-            fileName = "桔子扫描_文件扫描_${timestampToken(now)}.pdf",
+            fileName = "二毛扫描_文件扫描_${timestampToken(now)}.pdf",
             filePath = file.absolutePath,
             mimeType = "application/pdf",
             thumbnailPath = thumb.absolutePath
@@ -101,7 +101,7 @@ class HistoryRepository(private val context: Context) {
             subtitle = "$sourcePageCount 张证件图 · PNG 图片",
             createdAtMillis = now,
             pageCount = sourcePageCount,
-            fileName = "桔子扫描_${documentType.label}_${timestampToken(now)}.png",
+            fileName = "二毛扫描_${documentType.label}_${timestampToken(now)}.png",
             filePath = file.absolutePath,
             mimeType = "image/png",
             thumbnailPath = thumb.absolutePath
@@ -133,7 +133,7 @@ class HistoryRepository(private val context: Context) {
             subtitle = buildOcrSubtitle(normalizedText),
             createdAtMillis = now,
             pageCount = 1,
-            fileName = "桔子扫描_文字识别_${timestampToken(now)}.txt",
+            fileName = "二毛扫描_文字识别_${timestampToken(now)}.txt",
             filePath = file.absolutePath,
             mimeType = "text/plain",
             thumbnailPath = thumb.absolutePath,
@@ -191,7 +191,7 @@ class HistoryRepository(private val context: Context) {
         val sourceFile = File(record.filePath)
         require(sourceFile.isFile) { "文档文件不存在，可能已被清理" }
         val displayName = record.fileName
-            .let { if (it.startsWith("桔子扫描_")) it else "桔子扫描_$it" }
+            .let { if (it.startsWith("二毛扫描_")) it else "二毛扫描_$it" }
         val externalFile = File(context.cacheDir, displayName)
         sourceFile.copyTo(externalFile, overwrite = true)
         val uri = FileProvider.getUriForFile(

@@ -1,6 +1,6 @@
-# JuZiScan Backend API
+# ErMaoScan Backend API
 
-基于 FastAPI 的 JuZiScan 后端 API 服务，包含：
+基于 FastAPI 的 ErMaoScan 后端 API 服务，包含：
 
 - 普通用户用户名/密码登录、已绑定手机号短信登录、JWT 鉴权
 - 当前用户信息、会员状态、订单与支付宝支付对接
@@ -67,7 +67,7 @@ DATABASE_URL=postgresql+psycopg://postgres:postgres@127.0.0.1:5432/juziscan
 ```env
 BOOTSTRAP_ADMIN_EMAIL=admin@example.com
 BOOTSTRAP_ADMIN_PASSWORD=replace-with-a-strong-password
-BOOTSTRAP_ADMIN_NICKNAME=JuZiScan Admin
+BOOTSTRAP_ADMIN_NICKNAME=二毛扫描管理员
 ```
 
 后台登录接口：

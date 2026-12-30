@@ -100,7 +100,7 @@ class WiFiServer(private val context: Context, port: Int) : NanoHTTPD(port) {
             <head>
                 <meta charset="UTF-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                <title>JuZiScan WiFi 传图</title>
+                <title>二毛扫描 WiFi 传图</title>
                 <style>
                     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #f6f7fb; margin: 0; padding: 20px; color: #1e2029; }
                     .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
@@ -120,7 +120,7 @@ class WiFiServer(private val context: Context, port: Int) : NanoHTTPD(port) {
             </head>
             <body>
                 <div class="container">
-                    <h1>JuZiScan WiFi 传图</h1>
+                    <h1>二毛扫描 WiFi 传图</h1>
                     
                     <div class="upload-box">
                         <h3>上传文件到手机</h3>

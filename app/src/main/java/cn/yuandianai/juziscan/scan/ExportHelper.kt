@@ -909,7 +909,7 @@ private fun drawBrandMark(
     width: Float,
     height: Float
 ) {
-    val text = "🍊 桔子扫描"
+    val text = "🍊 二毛扫描"
     val shortEdge = min(width, height)
     val textSize = shortEdge * 0.044f
     val horizontalPadding = textSize * 0.55f
@@ -974,7 +974,7 @@ fun ExportFileType.toMimeType(): String = when (this) {
     ExportFileType.HEIF -> "image/heif"
 }
 
-fun buildPrintJobName(): String = "JuZiScan_${System.currentTimeMillis()}"
+fun buildPrintJobName(): String = "二毛扫描_${System.currentTimeMillis()}"
 
 fun buildIdCardCompositePage(
     pages: List<ScannedPage>,

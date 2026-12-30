@@ -1,6 +1,6 @@
-# JuZiScan custom build — feature changes
+# ErMaoScan custom build — feature changes
 
-This source tree extends the uploaded JuZiScan project. Image processing is performed on-device.
+This source tree extends the uploaded ErMaoScan project. Image processing is performed on-device.
 
 ## ID-card scanning
 
@@ -16,11 +16,11 @@ This source tree extends the uploaded JuZiScan project. Image processing is perf
 - Selecting a look reprocesses all pages from their source captures.
 - Existing multi-page capture, page reorder, crop/edge review, replace/delete, OCR, and export workflows are retained.
 
-## PDF and other JuZiScan tools
+## PDF and other ErMaoScan tools
 
 - PDF export now uses A4 page proportions (portrait or landscape) and fits the page image without stretching.
 - Image-to-PDF can import multiple existing PDF files and combine their rendered pages into one new PDF. Imported PDFs are rasterized locally (up to 20 pages per selected PDF); selectable text and vector content are not preserved.
-- Existing JuZiScan features remain in the project, including OCR, ID-card A4 layouts, image-to-PDF, image compression, long-image stitching, QR tools, Wi-Fi transfer, watermarking, history, and export/share/print.
+- Existing ErMaoScan features remain in the project, including OCR, ID-card A4 layouts, image-to-PDF, image compression, long-image stitching, QR tools, Wi-Fi transfer, watermarking, history, and export/share/print.
 
 ## Build
 

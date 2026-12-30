@@ -1,4 +1,4 @@
-# JuZiScan Backend
+# ErMaoScan Backend
 
 The FastAPI backend is located directly in the `backend/` directory of this repository.
 

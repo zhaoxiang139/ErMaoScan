@@ -1,7 +1,7 @@
 <div align="center">
-<img src="docs/images/logo.png" width="120" height="auto" alt="JuZiScan Logo">
+<img src="docs/images/logo.png" width="120" height="auto" alt="ErMaoScan Logo">
 
-# 桔子扫描 (JuZiScan) 🍊
+# 二毛扫描 (ErMaoScan) 🍊
 
 **商业级开源智能文档扫描、OCR 文字识别与 PDF/图像工具箱 Android 应用**
 
@@ -22,7 +22,7 @@
 <a href="#-联系作者与交流">联系作者</a>
 </p>
 
-**桔子扫描 (JuZiScan)** 是一款专为高效办公与个人隐私打造的 **商业级智能文档扫描与全栈 Android 应用**。
+**二毛扫描 (ErMaoScan)** 是一款专为高效办公与个人隐私打造的 **商业级智能文档扫描与全栈 Android 应用**。
 
 内置经商用验证的 **AI深度学习+OpenCV双引擎算法**，杂乱背景与反光场景下依然毫米级精准贴合。  
 **100%本地运行杜绝隐私泄露** • 内置**支付宝支付与VIP订阅闭环**拿来即用
@@ -83,7 +83,7 @@ flowchart LR
 
 ## 💰 商业变现与支付闭环
 
-JuZiScan 提供了一套**开箱即用的完整商业化变现方案**，无需从零对接复杂的支付流程：
+ErMaoScan 提供了一套**开箱即用的完整商业化变现方案**，无需从零对接复杂的支付流程：
 
 ```mermaid
 sequenceDiagram

@@ -44,7 +44,7 @@ def create_order_for_user(db: Session, user: User, payload: CreateOrderRequest) 
         order_string = build_app_order_string(
             order_no=order.order_no,
             amount=str(amount),
-            subject=f"桔子扫描{plan_title}",
+            subject=f"二毛扫描{plan_title}",
             body=f"购买{plan_title}",
         )
         db.add(order)
