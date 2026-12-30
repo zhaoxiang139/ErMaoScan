@@ -1,6 +1,10 @@
 package cn.yuandianai.juziscan.scan.ui
 
 import android.content.Context
+import android.net.Uri
+import android.content.Intent
+import android.content.ClipboardManager
+import android.content.ClipData
 import android.graphics.Bitmap
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
@@ -133,6 +137,102 @@ fun WiFiTransferToolScreen(onBack: () -> Unit) {
                 title = "WiFi 传图",
                 message = "让手机和电脑处于同一 WiFi 下，扫码或访问地址，就能无线传图。"
             )
+            // 赵二毛推荐：AirPane 开源无线互传
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(Color(0xFF123C72), RoundedCornerShape(20.dp))
+                    .padding(18.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "赵二毛推荐",
+                        color = Color.White,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        text = "开源工具",
+                        color = Color(0xFF8DDCFF),
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Medium
+                    )
+                }
+                Text(
+                    text = "开源无线互传",
+                    color = Color.White,
+                    fontSize = 23.sp,
+                    fontWeight = FontWeight.ExtraBold
+                )
+                Text(
+                    text = "AirPane",
+                    color = Color(0xFF8DDCFF),
+                    fontSize = 19.sp,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    text = "手机、电脑无线文件传输，方便快捷。",
+                    color = Color(0xFFD8EDFF),
+                    fontSize = 14.sp
+                )
+                ActionPillButton(
+                    text = "打开 AirPane 立即传文件",
+                    filled = true,
+                    containerColor = Color(0xFF2586E8),
+                    contentColor = Color.White,
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = {
+                        try {
+                            context.startActivity(
+                                Intent(
+                                    Intent.ACTION_VIEW,
+                                    Uri.parse("https://panetool.com/airpane")
+                                )
+                            )
+                        } catch (e: Exception) {
+                            Toast.makeText(
+                                context,
+                                "无法打开网页，请检查浏览器",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                    }
+                )
+                ActionPillButton(
+                    text = "复制网址",
+                    filled = false,
+                    containerColor = Color.White,
+                    contentColor = Color(0xFF1763A5),
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = {
+                        val clipboard = context.getSystemService(
+                            Context.CLIPBOARD_SERVICE
+                        ) as ClipboardManager
+                        clipboard.setPrimaryClip(
+                            ClipData.newPlainText(
+                                "AirPane",
+                                "https://panetool.com/airpane"
+                            )
+                        )
+                        Toast.makeText(
+                            context,
+                            "AirPane 网址已复制",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                )
+                Text(
+                    text = "https://panetool.com/airpane",
+                    color = Color(0xFFB9DFFF),
+                    fontSize = 12.sp
+                )
+            }
+
             if (serverUrl == null) {
                 Text(
                     text = "未能获取到局域网 IP，请确保已连接 WiFi",
